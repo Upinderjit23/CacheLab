@@ -25,7 +25,10 @@ const uniqueDiff = unique.filter((p) => !p.same).length;
 console.log(`pairs: ${pairs.length}, unique: ${unique.length}`);
 console.log(`unique SAME: ${unique.length - uniqueDiff}, unique DIFF: ${uniqueDiff}`);
 
-const inRange = unique.filter((p) => !p.same && p.score >= lo && p.score <= hi);
+const only = process.argv[5];
+const inRange = unique.filter(
+  (p) => !p.same && p.score >= lo && p.score <= hi && (!only || p.source === only),
+);
 console.log(`unique mistakes with score ${lo} to ${hi}: ${inRange.length}\n`);
 
 const sample = inRange.sort(() => Math.random() - 0.5).slice(0, count);

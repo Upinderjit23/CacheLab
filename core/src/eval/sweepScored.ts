@@ -2,9 +2,16 @@ import { readFileSync } from 'node:fs';
 import { countAt, upperBound } from './metrics.js';
 import type { Scored } from './metrics.js';
 
-type ScoredPair = Scored & { source: string };
+type ScoredPair = Scored & { source: string; aId: number; bId: number };
 
-const all: ScoredPair[] = JSON.parse(readFileSync('core/data/scored.json', 'utf8'));
+const raw: ScoredPair[] = JSON.parse(readFileSync('core/data/scored.json', 'utf8'));
+const seen = new Set<string>();
+const all = raw.filter((p) => {
+  const key = `${p.source}:${Math.min(p.aId, p.bId)}:${Math.max(p.aId, p.bId)}`;
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
 const only = process.argv[2];
 const items = only ? all.filter((p) => p.source === only) : all;
 

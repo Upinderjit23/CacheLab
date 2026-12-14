@@ -21,5 +21,5 @@ export function namesDiffer(a: string, b: string): boolean {
 }
 
 export function shouldBlock(a: string, b: string): boolean {
-  return numbersDiffer(a, b) || namesDiffer(a, b);
+  return numbersDiffer(a, b);
 }

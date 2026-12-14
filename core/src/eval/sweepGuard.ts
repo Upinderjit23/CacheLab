@@ -1,12 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { countAt, upperBound } from './metrics.js';
 import type { Scored } from './metrics.js';
-import { shouldBlock } from '../domain/guardrails.js';
+import { numbersDiffer, namesDiffer } from '../domain/guardrails.js';
 
 type Qqp = Scored & { a: string; b: string };
 
 const all: Qqp[] = JSON.parse(readFileSync('core/data/qqpScored.json', 'utf8'));
 const target = Number(process.argv[2] ?? 5);
+
+const mode = process.argv[3] ?? 'numbers';
+const shouldBlock = (a: string, b: string) =>
+  mode === 'numbers'
+    ? numbersDiffer(a, b)
+    : mode === 'names'
+      ? namesDiffer(a, b)
+      : numbersDiffer(a, b) || namesDiffer(a, b);
+console.log(`guardrail mode: ${mode}`);
 
 const plain: Scored[] = all.map((p) => ({ score: p.score, same: p.same }));
 const guarded: Scored[] = all.map((p) => ({

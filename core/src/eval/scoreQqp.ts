@@ -5,7 +5,9 @@ import { cosineSimilarity } from '../domain/similarity.js';
 type QqpPair = { idx: number; a: string; b: string; same: boolean };
 type QqpScored = { score: number; same: boolean; a: string; b: string };
 
-const pairs: QqpPair[] = JSON.parse(readFileSync('core/data/qqp.json', 'utf8'));
+const inFile = process.argv[2] ?? 'core/data/qqp.json';
+const outFile = process.argv[3] ?? 'core/data/qqpScored.json';
+const pairs: QqpPair[] = JSON.parse(readFileSync(inFile, 'utf8'));
 const batch = 100;
 const out: QqpScored[] = [];
 
@@ -24,7 +26,7 @@ for (let start = 0; start < pairs.length; start += batch) {
   console.log(`scored ${out.length}/${pairs.length}`);
 }
 
-writeFileSync('core/data/qqpScored.json', JSON.stringify(out));
+writeFileSync(outFile, JSON.stringify(out));
 
 const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
 const sameScores = out.filter((p) => p.same).map((p) => p.score);

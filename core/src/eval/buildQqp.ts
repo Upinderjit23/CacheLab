@@ -4,7 +4,7 @@ type Row = { text1: string; text2: string; label: number; idx: number };
 
 export type QqpPair = { idx: number; a: string; b: string; same: boolean };
 
-const file = 'core/data/qqp.json';
+const file = process.argv[2] ?? 'core/data/qqp.json';
 const total = 363846;
 const blockSize = 100;
 const requests = 40;

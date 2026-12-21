@@ -23,3 +23,21 @@ export function namesDiffer(a: string, b: string): boolean {
 export function shouldBlock(a: string, b: string): boolean {
   return numbersDiffer(a, b);
 }
+
+function numberList(text: string): string[] {
+  const cleaned = text
+    .replace(/(\d),(?=\d{3}\b)/g, '$1')
+    .replace(/(\d+(?:\.\d+)?)\s?[kK]\b/g, (_, n: string) => String(Number(n) * 1000));
+  return cleaned.match(/\d+(?:\.\d+)?/g) ?? [];
+}
+
+export function numbersConflict(a: string, b: string): boolean {
+  const x = numberList(a);
+  const y = numberList(b);
+  if (x.length === 0 || y.length === 0) return false;
+  const inY = new Set(y);
+  const inX = new Set(x);
+  const xFitsInY = x.every((n) => inY.has(n));
+  const yFitsInX = y.every((n) => inX.has(n));
+  return !(xFitsInY || yFitsInX);
+}
